@@ -5,7 +5,7 @@ alongside the dbt Fundamentals course.
 
 ## Plan
 - [x] Session 1: Setup and sources with freshness checks
-- [ ] Session 2: Staging models with ref()
+- [x] Session 2: Staging models with ref()
 - [ ] Session 3: Incremental mart model
 - [ ] Session 4: Tests and documentation
 - [ ] Session 5: Deployment notes and polish
