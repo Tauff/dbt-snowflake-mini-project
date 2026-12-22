@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customers from raw_customers."
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: email
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_orders
+    description: "Cleaned, deduplicated orders from raw_orders."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
