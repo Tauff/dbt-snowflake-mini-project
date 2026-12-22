@@ -15,7 +15,8 @@ select
     orders.amount,
     customers.customer_id,
     customers.customer_name,
-    customers.city
+    customers.city,
+    orders._loaded_at
 from orders
 inner join customers
     on orders.customer_id = customers.customer_id
