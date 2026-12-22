@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "One row per order, incrementally merged from staging via int_customer_orders."
+    columns:
+      - name: order_id
+        description: "Primary key of the order."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Customer who placed the order."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: status
+        description: "Cleaned order status, lowercase from staging."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'pending', 'cancelled']
+      - name: amount
+        description: "Order amount."
+        data_tests:
+          - not_null
